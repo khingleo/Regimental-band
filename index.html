@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Regimental Band Registration</title>
+    <meta name="description" content="Responsive registration form for the Regimental Band" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container">
+        <h1>Regimental Band Registration</h1>
+        <p class="subtitle">Join the band. Fill in your details below.</p>
+      </div>
+    </header>
+
+    <main class="container">
+      <section class="card" aria-labelledby="registration-title">
+        <h2 id="registration-title">Registration Form</h2>
+        <form id="registrationForm" novalidate>
+          <div class="form-grid">
+            <div class="form-field">
+              <label for="fullName">Full Name<span aria-hidden="true" class="req">*</span></label>
+              <input id="fullName" name="fullName" type="text" autocomplete="name" required />
+              <p class="error" id="error-fullName" role="status" aria-live="polite"></p>
+            </div>
+
+            <div class="form-field">
+              <label for="email">Email<span aria-hidden="true" class="req">*</span></label>
+              <input id="email" name="email" type="email" inputmode="email" autocomplete="email" required />
+              <p class="error" id="error-email" role="status" aria-live="polite"></p>
+            </div>
+
+            <div class="form-field">
+              <label for="whatsapp">WhatsApp Number<span aria-hidden="true" class="req">*</span></label>
+              <input id="whatsapp" name="whatsapp" type="tel" inputmode="tel" placeholder="e.g. +233 555 123 456" required />
+              <p class="hint">Include country code, e.g. +233</p>
+              <p class="error" id="error-whatsapp" role="status" aria-live="polite"></p>
+            </div>
+
+            <div class="form-field">
+              <label for="callLine">Call Line</label>
+              <input id="callLine" name="callLine" type="tel" inputmode="tel" placeholder="Alternative phone number" />
+              <p class="error" id="error-callLine" role="status" aria-live="polite"></p>
+            </div>
+
+            <div class="form-field">
+              <label for="hallHostel">Hall / Hostel<span aria-hidden="true" class="req">*</span></label>
+              <input id="hallHostel" name="hallHostel" type="text" required />
+              <p class="error" id="error-hallHostel" role="status" aria-live="polite"></p>
+            </div>
+
+            <div class="form-field">
+              <label for="instrument">Instrument of Play<span aria-hidden="true" class="req">*</span></label>
+              <select id="instrument" name="instrument" required>
+                <option value="" disabled selected>Select instrument</option>
+                <option>Snare Drum</option>
+                <option>Bass Drum</option>
+                <option>Cymbals</option>
+                <option>Trumpet</option>
+                <option>Trombone</option>
+                <option>Saxophone</option>
+                <option>Clarinet</option>
+                <option>Flute</option>
+                <option>Tuba</option>
+                <option value="Other">Other</option>
+              </select>
+              <p class="error" id="error-instrument" role="status" aria-live="polite"></p>
+            </div>
+
+            <div class="form-field hidden" id="instrumentOtherGroup">
+              <label for="instrumentOther">Other Instrument</label>
+              <input id="instrumentOther" name="instrumentOther" type="text" placeholder="Please specify" />
+              <p class="error" id="error-instrumentOther" role="status" aria-live="polite"></p>
+            </div>
+
+            <div class="form-field">
+              <label for="program">Program of Study<span aria-hidden="true" class="req">*</span></label>
+              <input id="program" name="program" type="text" autocomplete="organization-title" required />
+              <p class="error" id="error-program" role="status" aria-live="polite"></p>
+            </div>
+
+            <div class="form-field">
+              <label for="completionYear">Year of Completion<span aria-hidden="true" class="req">*</span></label>
+              <select id="completionYear" name="completionYear" required>
+                <option value="" disabled selected>Select year</option>
+              </select>
+              <p class="error" id="error-completionYear" role="status" aria-live="polite"></p>
+            </div>
+
+            <fieldset class="form-field">
+              <legend>Do you have a personal instrument?<span aria-hidden="true" class="req">*</span></legend>
+              <div class="radio-group">
+                <label class="radio">
+                  <input type="radio" name="hasPersonalInstrument" value="Yes" required />
+                  <span>Yes</span>
+                </label>
+                <label class="radio">
+                  <input type="radio" name="hasPersonalInstrument" value="No" required />
+                  <span>No</span>
+                </label>
+              </div>
+              <p class="error" id="error-hasPersonalInstrument" role="status" aria-live="polite"></p>
+            </fieldset>
+
+            <div class="form-field hidden" id="personalInstrumentDetailsGroup">
+              <label for="personalInstrumentDetails">Instrument Details</label>
+              <input id="personalInstrumentDetails" name="personalInstrumentDetails" type="text" placeholder="Brand / model / condition (optional)" />
+            </div>
+          </div>
+
+          <div class="actions">
+            <button type="submit" class="btn primary">Submit Registration</button>
+            <button type="reset" class="btn">Reset</button>
+          </div>
+          <p class="required-note"><span class="req">*</span> Required fields</p>
+        </form>
+      </section>
+
+      <section class="card" aria-labelledby="submissions-title">
+        <div class="submissions-header">
+          <h2 id="submissions-title">Submissions</h2>
+          <div class="actions">
+            <button id="exportCsv" class="btn">Export CSV</button>
+            <button id="clearAll" class="btn danger">Clear All</button>
+          </div>
+        </div>
+        <div class="table-wrap" role="region" aria-labelledby="submissions-title">
+          <table id="submissionsTable">
+            <thead>
+              <tr>
+                <th>Name</th>
+                <th>Email</th>
+                <th>WhatsApp</th>
+                <th>Call Line</th>
+                <th>Hall/Hostel</th>
+                <th>Instrument</th>
+                <th>Program</th>
+                <th>Completion Year</th>
+                <th>Has Instrument</th>
+                <th>Details</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="placeholder">
+                <td colspan="10">No submissions yet.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <p>© <span id="yearCopy"></span> Regimental Band</p>
+      </div>
+    </footer>
+
+    <script src="./script.js" defer></script>
+  </body>
+  </html>
+
